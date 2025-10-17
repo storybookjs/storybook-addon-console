@@ -18,8 +18,28 @@
 [![npm
 version](https://badge.fury.io/js/%40storybook%2Faddon-console.svg)](https://badge.fury.io/js/%40storybook%2Faddon-console)
 [![addon-console](https://img.shields.io/npm/dt/@storybook/addon-console.svg)](https://github.com/storybooks/storybook-addon-console)
+![status: deprecated](https://img.shields.io/badge/status-deprecated-red)
 [![Storybook](https://raw.githubusercontent.com/storybookjs/storybook-addon-console/master/docs/storybook.svg?sanitize=true)](https://storybookjs.github.io/storybook-addon-console)
 
+
+## Deprecation and migration
+
+> [!NOTE]
+> This package has been deprecated with the release of Storybook 9. Its features are now natively supported in Storybook.
+
+You can now log console events globally in your project with a few lines of code:
+
+```ts
+// .storybook/preview.ts
+import { spyOn } from 'storybook/test';
+
+export const beforeEach(() => {
+  spyOn(console, 'log').mockName('console.log');
+  spyOn(console, 'warn').mockName('console.warn');
+};
+```
+
+See the [official documentation on actions](https://storybook.js.org/docs/essentials/actions) for more advanced use cases, like filtering actions.
 
 ## Why
 
@@ -99,7 +119,7 @@ behavior by passing options to `withConsole` or `setConsoleOptions` methods, bot
 
 ### Panel
 
-Addon console don't have own UI panel to output logs, it use `addon-console` instead. Make sure that `main.js` contains this line:
+Addon console don't have own UI panel to output logs, it use `addon-actions` instead. Make sure that `main.js` contains this line:
 
 ```js
 // main.js
@@ -139,9 +159,9 @@ Set addon options and returns a new one
 - optionsCallback
 
 
-| Param | Type |
-| --- | --- |
-| optionsOrFn | <code>addonOptions</code> \| <code>optionsCallback</code> | 
+| Param       | Type                                                      |
+| ----------- | --------------------------------------------------------- |
+| optionsOrFn | <code>addonOptions</code> \| <code>optionsCallback</code> |
 
 **Example**  
 ```js
@@ -166,9 +186,9 @@ If you don't pass {`log`, `warn`, `error`} in options argument it'll create them
 - [optionsCallback](#storybookaddon-consoleoptionscallback--addonoptions)
 
 
-| Param | Type |
-| --- | --- |
-| [optionsOrFn] | <code>addonOptions</code> \| <code>optionsCallback</code> | 
+| Param         | Type                                                      |
+| ------------- | --------------------------------------------------------- |
+| [optionsOrFn] | <code>addonOptions</code> \| <code>optionsCallback</code> |
 
 **Example**  
 ```js
@@ -201,15 +221,15 @@ This options could be passed to [withConsole](#storybookaddon-consolewithconsole
 **Kind**: inner typedef of [<code>@storybook/addon-console</code>](#module_@storybook/addon-console)  
 **Properties**
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| [panelExclude] | <code>[ &#x27;Array&#x27; ].&lt;RegExp&gt;</code> | <code>[/[HMR]/]</code> | Optional. Anything matched to at least one of regular expressions will be excluded from output to Action Logger Panel |
-| [panelInclude] | <code>[ &#x27;Array&#x27; ].&lt;RegExp&gt;</code> | <code>[]</code> | Optional. If set, only matched outputs will be shown in Action Logger. Higher priority than `panelExclude`. |
-| [consoleExclude] | <code>[ &#x27;Array&#x27; ].&lt;RegExp&gt;</code> | <code>[]</code> | Optional. Anything matched to at least one of regular expressions will be excluded from DevTool console output |
-| [consoleInclude] | <code>[ &#x27;Array&#x27; ].&lt;RegExp&gt;</code> | <code>[]</code> | Optional. If set, only matched outputs will be shown in console. Higher priority than `consoleExclude`. |
-| [log] | <code>string</code> | <code>&quot;console&quot;</code> | Optional. The marker to display `console.log` outputs in Action Logger |
-| [warn] | <code>string</code> | <code>&quot;warn&quot;</code> | Optional. The marker to display warnings in Action Logger |
-| [error] | <code>string</code> | <code>&quot;error&quot;</code> | Optional. The marker to display errors in Action Logger |
+| Name             | Type                                              | Default                          | Description                                                                                                           |
+| ---------------- | ------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [panelExclude]   | <code>[ &#x27;Array&#x27; ].&lt;RegExp&gt;</code> | <code>[/[HMR]/]</code>           | Optional. Anything matched to at least one of regular expressions will be excluded from output to Action Logger Panel |
+| [panelInclude]   | <code>[ &#x27;Array&#x27; ].&lt;RegExp&gt;</code> | <code>[]</code>                  | Optional. If set, only matched outputs will be shown in Action Logger. Higher priority than `panelExclude`.           |
+| [consoleExclude] | <code>[ &#x27;Array&#x27; ].&lt;RegExp&gt;</code> | <code>[]</code>                  | Optional. Anything matched to at least one of regular expressions will be excluded from DevTool console output        |
+| [consoleInclude] | <code>[ &#x27;Array&#x27; ].&lt;RegExp&gt;</code> | <code>[]</code>                  | Optional. If set, only matched outputs will be shown in console. Higher priority than `consoleExclude`.               |
+| [log]            | <code>string</code>                               | <code>&quot;console&quot;</code> | Optional. The marker to display `console.log` outputs in Action Logger                                                |
+| [warn]           | <code>string</code>                               | <code>&quot;warn&quot;</code>    | Optional. The marker to display warnings in Action Logger                                                             |
+| [error]          | <code>string</code>                               | <code>&quot;error&quot;</code>   | Optional. The marker to display errors in Action Logger                                                               |
 
 <a name="module_@storybook/addon-console..optionsCallback"></a>
 
@@ -219,8 +239,8 @@ This callback could be passed to [setConsoleOptions](setConsoleOptions) or [with
 **Kind**: inner typedef of [<code>@storybook/addon-console</code>](#module_@storybook/addon-console)  
 **Returns**: <code>addonOptions</code> - - new [addonOptions](addonOptions)  
 
-| Param | Type | Description |
-| --- | --- | --- |
+| Param          | Type                      | Description                              |
+| -------------- | ------------------------- | ---------------------------------------- |
 | currentOptions | <code>addonOptions</code> | the current [addonOptions](addonOptions) |
 
 **Example**  
